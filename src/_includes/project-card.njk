@@ -1,0 +1,22 @@
+{% set catLabel = project.category %}
+{% for c in categories %}{% if c.key == project.category %}{% set catLabel = c.label %}{% endif %}{% endfor %}
+<article class="card" data-category="{{ project.category }}" data-languages="{{ project.languages.join(' ') | lower }}" data-search="{{ (project.title + ' ' + project.blurb + ' ' + project.repo + ' ' + project.stack.join(' ') + ' ' + project.languages.join(' ')) | lower }}">
+  <div class="card-top">
+    <img class="card-icon" src="{{ ('/assets/icons/' + project.icon + '.svg') | url }}" alt="" width="40" height="40">
+    <span class="badge badge-cat">{{ catLabel }}</span>
+    <span class="spacer"></span>
+    {% if project.year >= 2026 %}<span class="badge">{{ project.year }}</span>{% else %}<span class="badge badge-old">{{ project.year }}</span>{% endif %}
+  </div>
+  <h3><a href="{{ ('/projects/' + project.slug + '/') | url }}">{{ project.title | safe }}</a></h3>
+  <p>{{ project.blurb }}</p>
+  <p class="meta">{{ project.languages.join(', ') }} · updated {{ project.updated }}</p>
+  <div class="card-actions">
+    <a class="btn btn-small" href="{{ ('/projects/' + project.slug + '/') | url }}">Read case study</a>
+    {% if project.demo and project.demo.status == 'live' %}
+      <a class="btn btn-small" href="{{ project.demo.url }}" target="_blank" rel="noopener" aria-label="Live demo of {{ project.title }} (opens in new tab)">Live demo</a>
+    {% elseif project.demo and project.demo.status == 'unavailable' %}
+      <span class="demo-state bad">Demo unavailable</span>
+    {% endif %}
+    <a class="btn btn-small" href="https://github.com/{{ project.repo }}" target="_blank" rel="noopener" aria-label="Code for {{ project.title }} on GitHub (opens in new tab)">Code</a>
+  </div>
+</article>

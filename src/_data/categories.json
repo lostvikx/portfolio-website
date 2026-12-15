@@ -1,0 +1,7 @@
+[
+  { "key": "ai", "label": "AI / ML" },
+  { "key": "web", "label": "Web" },
+  { "key": "games", "label": "Games" },
+  { "key": "tooling", "label": "Tooling" },
+  { "key": "blog", "label": "Blog" }
+]

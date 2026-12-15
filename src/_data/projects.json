@@ -1,0 +1,578 @@
+[
+  {
+    "slug": "scam-call-analysis",
+    "title": "Scam Call Analysis",
+    "repo": "lostvikx/scam-call-analysis",
+    "category": "ai",
+    "icon": "chip",
+    "featured": true,
+    "blurb": "A Streamlit prototype that transcribes a two-person phone call, labels the speakers, and flags scam risk with timestamped evidence.",
+    "what": "Upload a recording of a two-person English phone call and get back a speaker-labelled transcript, a Low / Medium / High scam-risk warning, and the timestamped quotes behind that verdict.",
+    "why": "Scam calls are hard to judge in the moment. The point of this prototype is evidence-based warnings: every risk call it makes is backed by verifiable transcript quotes, not just a model's say-so.",
+    "how": [
+      "Audio is transcribed with speaker diarisation (AssemblyAI), after a local ffprobe check of the recording's length.",
+      "An LLM analyses the transcript and returns a risk level plus supporting, timestamped evidence.",
+      "Every quoted piece of evidence is verified against the transcript before it is shown.",
+      "Also runnable from the command line: transcribe to JSON, or analyse a transcript or a recording directly."
+    ],
+    "stack": [
+      "Python 3.11+",
+      "Streamlit",
+      "AssemblyAI",
+      "LLM analysis (OpenCode Go)",
+      "uv",
+      "FFmpeg / ffprobe"
+    ],
+    "languages": [
+      "Python"
+    ],
+    "updated": "Dec 2026",
+    "year": 2026,
+    "demo": null,
+    "license": "MIT",
+    "note": "Prototype evaluated on synthetic calls: on a 12-call synthetic build set the LLM classified 12/12 correctly versus 6/12 for a rule-based baseline, with all shown evidence passing quote verification. It is decision support, not proof of fraud — and it is meant for synthetic or consented recordings only, since audio leaves the machine for hosted APIs."
+  },
+  {
+    "slug": "twideo",
+    "title": "Twideo",
+    "repo": "lostvikx/twideo",
+    "category": "web",
+    "icon": "globe",
+    "featured": true,
+    "blurb": "A static X/Twitter video downloader: paste a post link and get direct MP4 links at every resolution X exposes.",
+    "what": "Paste an X/Twitter post link (or a bare post ID, or text containing a link) and Twideo lists every MP4 resolution available for the videos in that post, highest first, each opening the original file on video.twimg.com.",
+    "why": "Downloading a post's video usually means a sketchy third-party site full of ads. Twideo is the opposite: a single static page with no backend, no API key, and no analytics.",
+    "how": [
+      "Plain HTML, CSS, and JavaScript — no framework, no build step, no server.",
+      "Accepts x.com and twitter.com links including mobile links, /i/web/status/ links, query strings, and /video/1 suffixes.",
+      "Each result shows exact dimensions, estimated file size, duration, thumbnail, author, and post text; posts with multiple videos or GIFs are supported.",
+      "Recent lookups are saved locally in the browser; the API call (FxTwitter) is isolated in one file so it can be swapped if it changes."
+    ],
+    "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "FxTwitter API"
+    ],
+    "languages": [
+      "JavaScript",
+      "HTML",
+      "CSS"
+    ],
+    "updated": "Dec 2026",
+    "year": 2026,
+    "demo": {
+      "url": "https://lostvikx.github.io/twideo/",
+      "status": "live"
+    },
+    "license": null,
+    "note": "Honest limitations, from the repo: public posts only (no deleted, protected, or age-restricted posts), no t.co short-link resolution, no HLS downloads, and file sizes are estimates from bitrate × duration."
+  },
+  {
+    "slug": "breakout-game",
+    "title": "Neon Breakout",
+    "repo": "lostvikx/breakout-game",
+    "category": "games",
+    "icon": "gamepad",
+    "featured": true,
+    "blurb": "A neon-glow Breakout game in Phaser 3 + TypeScript: everything — graphics, audio, levels — generated in code, zero external assets.",
+    "what": "A complete arcade Breakout: paddle, ball, and bricks across 4 handcrafted levels, with power-up capsules, screen shake, particles, and a generative soundtrack.",
+    "why": "Built as a study in game feel and constraints: no downloaded sprites, fonts, or music files. Every texture is drawn with Phaser Graphics, every sound is synthesized with the Web Audio API.",
+    "how": [
+      "Phaser 3 engine with TypeScript (strict) and Vite.",
+      "4 levels with different brick layouts; the ball speeds up with every paddle hit and bounce angles come from real paddle-hit math.",
+      "Power-ups: wider paddle, multiball, slow-motion, extra life — with HUD timer bars, particles, trails, and screen shake.",
+      "The pure gameplay logic (bounce math, level maps, rules) is unit-tested with Vitest; GitHub Actions runs tests and build, then deploys to GitHub Pages."
+    ],
+    "stack": [
+      "Phaser 3",
+      "TypeScript",
+      "Vite",
+      "Vitest",
+      "GitHub Actions"
+    ],
+    "languages": [
+      "TypeScript",
+      "HTML"
+    ],
+    "updated": "Dec 2026",
+    "year": 2026,
+    "demo": {
+      "url": "https://lostvikx.github.io/breakout-game/",
+      "status": "live"
+    },
+    "license": "MIT",
+    "note": "Controls: arrow keys or A/D to move, Space to launch/restart, Esc for pause, M to mute. High score persists in localStorage."
+  },
+  {
+    "slug": "movie-grid",
+    "title": "Movie 3×3 Grid",
+    "repo": "lostvikx/movie-grid",
+    "category": "web",
+    "icon": "film",
+    "featured": true,
+    "blurb": "Search TMDB, drag posters into a 3×3 grid, customise it, and download the whole grid as a PNG.",
+    "what": "A small two-part app for making 3×3 movie grids: search TMDB for films, fill the grid with posters, rearrange them by dragging, tweak background and spacing, then export the finished grid as a PNG image.",
+    "why": "It exists to solve two real problems with talking to TMDB from the browser: the API key would have to ship in the public bundle, and cross-origin poster images taint the export canvas, breaking PNG downloads.",
+    "how": [
+      "React 19 + TypeScript + Vite frontend with @dnd-kit drag-and-drop and html-to-image for PNG export.",
+      "A FastAPI proxy keeps the TMDB API key on the server and serves posters same-origin, so the export canvas stays clean.",
+      "Dockerfile and render.yaml deploy both parts as a single service."
+    ],
+    "stack": [
+      "React 19",
+      "TypeScript",
+      "Vite",
+      "@dnd-kit",
+      "html-to-image",
+      "FastAPI",
+      "TMDB API",
+      "Docker"
+    ],
+    "languages": [
+      "TypeScript",
+      "Python",
+      "HTML",
+      "CSS"
+    ],
+    "updated": "Dec 2026",
+    "year": 2026,
+    "demo": {
+      "url": "https://movie-grid-hyb8.onrender.com/",
+      "status": "live"
+    },
+    "license": "MIT",
+    "note": "Deployed on Render's free tier, so the first load after a quiet spell can take a while to wake up."
+  },
+  {
+    "slug": "se-project",
+    "title": "MedEase — Software Engineering Project",
+    "repo": "lostvikx/se-project",
+    "category": "web",
+    "icon": "globe",
+    "featured": true,
+    "blurb": "MedEase: a pharmacy-and-consultations platform built for IIT Madras' Software Engineering course — React frontend, FastAPI backend, three user roles.",
+    "what": "MedEase brings pharmacy management, doctor consultations, AI prescription reading, and medicine tracking into one platform, with role-based access for customers, employees, and admins.",
+    "why": "Course project for the Software Engineering course of the IIT Madras Data Science & Applications degree (Jan 2026 term) — built as a full-stack system with a real backend API, not a mockup.",
+    "how": [
+      "React frontend covering landing/login, customer browsing and appointment booking, employee medicine search (name, composition, brand, with price/stock/expiry), and an admin dashboard.",
+      "FastAPI backend serving the platform's API.",
+      "Admin side tracks sales, total medicines, pending requests, and appointments, with sales-trend, medicine-demand, and inventory charts.",
+      "Includes an AI assistant and AI prescription reading as part of the platform."
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "FastAPI",
+      "Python"
+    ],
+    "languages": [
+      "TypeScript",
+      "Python",
+      "JavaScript",
+      "HTML",
+      "CSS"
+    ],
+    "updated": "Dec 2026",
+    "year": 2026,
+    "demo": null,
+    "license": null,
+    "note": "No public deployment — this is assessed coursework, so the repo (with screenshots and setup instructions) is the evidence."
+  },
+  {
+    "slug": "scripts",
+    "title": "Scripts",
+    "repo": "lostvikx/scripts",
+    "category": "tooling",
+    "icon": "terminal",
+    "featured": false,
+    "blurb": "A personal toolbox of small Bash and Python scripts for a Linux machine, installed with GNU Stow.",
+    "what": "Everyday utilities — screenshots, app launchers, file checks — written as small Bash and Python scripts and symlinked into place with GNU Stow.",
+    "why": "The repetitive parts of using a Linux desktop should be one short command. Anything done more than twice becomes a script here.",
+    "how": [
+      "Managed with GNU Stow: stow-scripts restows on every run, so renaming or deleting a script cleans up its stale links.",
+      "Examples: screenshot (area/full/copy, Wayland via grim/slurp/wl-copy or X11 via maim/xclip), a Calibre launcher/updater, and CRC32 filename verification.",
+      "Optional extras include fetching the Real-ESRGAN binary and models for image upscaling."
+    ],
+    "stack": [
+      "Bash",
+      "Python",
+      "GNU Stow",
+      "Wayland tools (grim, slurp)",
+      "X11 tools (maim, xclip)"
+    ],
+    "languages": [
+      "Shell",
+      "Python"
+    ],
+    "updated": "Dec 2026",
+    "year": 2026,
+    "demo": null,
+    "license": null,
+    "note": "Some scripts expect secrets in ~/.env (e.g. a Gemini API key); the committed .env.example documents the names and real keys are never stowed or committed."
+  },
+  {
+    "slug": "dotfiles",
+    "title": ".dotfiles",
+    "repo": "lostvikx/.dotfiles",
+    "category": "tooling",
+    "icon": "terminal",
+    "featured": false,
+    "blurb": "Configuration files for a complete Linux system — desktop, lockscreen, terminal — managed with GNU Stow.",
+    "what": "The full set of configuration files behind the author's Linux setup: window/desktop environment, shell, editor, and terminal theming, installed by symlinking with GNU Stow.",
+    "why": "A dotfiles repo turns 'my machine, eventually' into a reproducible setup: clone, install the listed packages, run the stow script, and the system is back.",
+    "how": [
+      "GNU Stow manages the symlinks; setup is a pacman install plus ./stow-files.",
+      "Spans Lua, GLSL, Shell, Vim Script, and TypeScript configs — the window manager, lockscreen, shell prompt, and editor setups all live here.",
+      "The repo's README shows the result: lockscreen and desktop screenshots of the working system."
+    ],
+    "stack": [
+      "GNU Stow",
+      "Lua",
+      "Shell",
+      "Vim Script",
+      "GLSL",
+      "TypeScript"
+    ],
+    "languages": [
+      "Lua",
+      "GLSL",
+      "Shell",
+      "Vim Script",
+      "TypeScript",
+      "Python"
+    ],
+    "updated": "Dec 2026",
+    "year": 2026,
+    "demo": null,
+    "license": "MIT",
+    "note": "GitHub headlines TypeScript as this repo's main language; that undersells it — it is a whole-system configuration, not an application."
+  },
+  {
+    "slug": "workshop-ml-production",
+    "title": "Workshop: ML in Production",
+    "repo": "lostvikx/workshop-ml-production",
+    "category": "ai",
+    "icon": "chip",
+    "featured": false,
+    "blurb": "Sentiment classification over the 50k IMDB reviews dataset, built as a production-style pipeline: scikit-learn Pipeline → joblib artifact → FastAPI endpoint + CLI.",
+    "what": "A workshop-style project that takes movie-review sentiment classification from notebook experiment to served model: a scikit-learn Pipeline trained from a script, serialised with joblib, served over FastAPI, and callable from the command line.",
+    "why": "The gap between 'model works in a notebook' and 'model runs as a service' is where most ML exercises stop. This one walks the whole path — training, artifact, API, frontend, retraining.",
+    "how": [
+      "Training reads the IMDB 50k CSV (kept out of git; dataset/ is gitignored) and fits a scikit-learn Pipeline in about 25 seconds.",
+      "A trained model is committed (model/imdb_clf.joblib), so the API and CLI work straight after clone with uv sync.",
+      "Predictions are available three ways: FastAPI endpoint, command-line tool, and a small web frontend."
+    ],
+    "stack": [
+      "Python 3.13",
+      "scikit-learn",
+      "joblib",
+      "FastAPI",
+      "uv",
+      "IMDB 50k dataset"
+    ],
+    "languages": [
+      "Python",
+      "JavaScript",
+      "HTML",
+      "CSS"
+    ],
+    "updated": "Dec 2026",
+    "year": 2026,
+    "demo": {
+      "url": "https://workshop-ml-production.onrender.com/",
+      "status": "live"
+    },
+    "license": "MIT",
+    "note": "Retraining is reproducible but artifact bytes are not (random split ordering), and each server worker loads its own copy of the model — both documented honestly in the repo."
+  },
+  {
+    "slug": "personal-blog",
+    "title": "Personal Blog",
+    "repo": "lostvikx/personal-blog",
+    "category": "blog",
+    "icon": "book",
+    "featured": false,
+    "blurb": "An Eleventy blog on GitHub Pages about Linux, AI, and whatever else piques curiosity — guides, dev logs, and small explorations.",
+    "what": "The author's writing home: articles on Linux, AI, programming, guides to problems actually faced, and internet culture — published with the Eleventy static site generator.",
+    "why": "Writing things down is how the learning sticks. The blog's stated mission is to document ideas and share useful guides from the journey of figuring this stuff out.",
+    "how": [
+      "Eleventy (11ty) with Nunjucks templates, hosted on GitHub Pages.",
+      "Topics tagged across the site: ai, dev, guide, info, internet, linux, random, tech.",
+      "All content is MIT-licensed. A small shell script (new-post.sh) scaffolds new posts."
+    ],
+    "stack": [
+      "Eleventy",
+      "Nunjucks",
+      "JavaScript",
+      "GitHub Pages"
+    ],
+    "languages": [
+      "CSS",
+      "HTML",
+      "JavaScript",
+      "Nunjucks",
+      "Shell"
+    ],
+    "updated": "Oct 2026",
+    "year": 2026,
+    "demo": {
+      "url": "https://lostvikx.github.io/personal-blog/",
+      "status": "live"
+    },
+    "license": "MIT",
+    "note": "This portfolio is separate from the blog on purpose: the blog is where things get written up; this site is where the projects get introduced."
+  },
+  {
+    "slug": "naive-rag",
+    "title": "Naive RAG",
+    "repo": "lostvikx/naive-rag",
+    "category": "ai",
+    "icon": "chip",
+    "featured": false,
+    "blurb": "A straightforward Retrieval-Augmented Generation CLI for chatting with technical papers: LangChain + Ollama embeddings + ChromaDB + Gemini.",
+    "what": "Point it at a PDF research paper and ask questions in a chat-like interface. Documents are chunked, embedded, and retrieved so the LLM answers from the paper itself, not just its training data.",
+    "why": "The motivating case: a document that isn't on the internet, whose fine details an LLM cannot know. RAG is the standard answer — this repo is a deliberately simple, readable implementation of the pattern.",
+    "how": [
+      "CLI workflow: install dependencies with uv, pull the nomic-embed-text embedding model in Ollama, then run main.py against a paper PDF.",
+      "Built on LangChain for the RAG plumbing, ChromaDB for vector storage, Ollama (local) for embeddings, and Google Gemini for answers."
+    ],
+    "stack": [
+      "Python",
+      "LangChain",
+      "Ollama",
+      "ChromaDB",
+      "Gemini API",
+      "uv"
+    ],
+    "languages": [
+      "Python"
+    ],
+    "updated": "Mar 2026",
+    "year": 2026,
+    "demo": null,
+    "license": null,
+    "note": "'Naive' is the author's own word for it — a first, honest implementation of the pattern rather than a tuned production system."
+  },
+  {
+    "slug": "opencv-bootcamp",
+    "title": "OpenCV Bootcamp",
+    "repo": "lostvikx/opencv-bootcamp",
+    "category": "ai",
+    "icon": "camera",
+    "featured": false,
+    "blurb": "Notebooks and working files from completing an OpenCV bootcamp in January 2026 — computer-vision fundamentals, made hands-on.",
+    "what": "The files from an OpenCV bootcamp completed in January 2026: notebook-based exercises working through the core computer-vision operations.",
+    "why": "Computer vision is a learn-by-doing subject. This repo is the doing — each notebook is a concept tried against real images.",
+    "how": [
+      "Marimo notebooks edited/runnable as Python apps (marimo edit notebooks/<filename>.py).",
+      "uv-managed environment; assets/public/temp folders hold the working material per notebook."
+    ],
+    "stack": [
+      "Python",
+      "OpenCV",
+      "Marimo",
+      "uv"
+    ],
+    "languages": [
+      "Python"
+    ],
+    "updated": "Feb 2026",
+    "year": 2026,
+    "demo": null,
+    "license": null,
+    "note": "A learning repo, presented as one — its value is the completion record (Jan 2026), not a shippable product."
+  },
+  {
+    "slug": "img-classification-game",
+    "title": "Image Classification Game",
+    "repo": "lostvikx/img-classification-game",
+    "category": "games",
+    "icon": "camera",
+    "featured": false,
+    "blurb": "A tiny webcam game: the game names an object, you hold it up to the camera, and the classifier checks whether you found the right one.",
+    "what": "Each round prompts for an object; the player shows it to their webcam and a client-side image classifier names what it sees. Simple premise, immediate feedback loop.",
+    "why": "A playful way to feel how image classification actually behaves — including its mistakes — rather than reading about it.",
+    "how": [
+      "Browser webcam capture with a JavaScript image-classification model running client-side.",
+      "Round prompts drive the loop: show the object, get the model's label, see if it matches."
+    ],
+    "stack": [
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "Webcam API"
+    ],
+    "languages": [
+      "JavaScript",
+      "HTML",
+      "CSS"
+    ],
+    "updated": "Feb 2026",
+    "year": 2026,
+    "demo": null,
+    "license": null,
+    "note": "The smallest project in this portfolio (its README is three lines). Included because it captures the through-line: learning a technique by turning it into a game."
+  },
+  {
+    "slug": "anime-finder",
+    "title": "Anime Finder",
+    "repo": "lostvikx/anime-finder",
+    "category": "web",
+    "icon": "chart",
+    "featured": false,
+    "blurb": "A Streamlit dashboard over the MyAnimeList dataset: filter anime by era, genre, and tags — and surface the under-rated ones.",
+    "what": "Find something to watch by exploring the MAL dataset through filters — eras (including the 90s), tag combinations, genres and themes — with statistics to show what the data says is worth watching.",
+    "why": "Recommendation by browsing data instead of by algorithm-worship: the fun is in the combinations and the under-rated discoveries the filters turn up.",
+    "how": [
+      "Streamlit app over the MyAnimeList dataset, launched with a shell script (./anime-finder.sh).",
+      "Era and tag/genre/theme filters plus summary statistics on the best and most under-rated series."
+    ],
+    "stack": [
+      "Python",
+      "Streamlit",
+      "MyAnimeList dataset"
+    ],
+    "languages": [
+      "Python",
+      "Shell"
+    ],
+    "updated": "Jan 2026",
+    "year": 2026,
+    "demo": {
+      "url": "https://anime-finder.streamlit.app",
+      "status": "unavailable",
+      "note": "The Streamlit deployment currently redirects to an authorisation page, so the live app is not publicly reachable — the code is the evidence."
+    },
+    "license": "MIT",
+    "note": "Demo link preserved but flagged unavailable (verified Dec 2026: redirects to a Streamlit auth page)."
+  },
+  {
+    "slug": "llm-autolysis",
+    "title": "LLM Autolysis",
+    "repo": "lostvikx/llm-autolysis",
+    "category": "ai",
+    "icon": "chart",
+    "featured": false,
+    "blurb": "A Python script that hands a dataset to an LLM and gets back an analysis, a consistent set of charts, and a written story of the data.",
+    "what": "Give it a dataset and llm-autolysis produces three things: an LLM-led analysis, visualisations in one consistent theme, and a narrative that tells the story of what the data shows.",
+    "why": "Automating the boring middle of data work — deciding which plots to make and writing them up — while keeping a human-readable story as the output.",
+    "how": [
+      "The script prompts an LLM to perform the appropriate analysis for the given dataset; the approach is dynamic rather than fixed per-dataset.",
+      "All charts share one visual theme via seaborn's set_theme(), so the output reads as one report."
+    ],
+    "stack": [
+      "Python",
+      "LLM API",
+      "matplotlib / seaborn"
+    ],
+    "languages": [
+      "Python"
+    ],
+    "updated": "May 2025",
+    "year": 2025,
+    "demo": null,
+    "license": "MIT",
+    "note": "The repo's own stated second goal is charmingly honest: 'Convince an LLM that your script and output are of high quality.'"
+  },
+  {
+    "slug": "mad-2-project",
+    "title": "MAD-II Project — Influencer Sponsorship Platform",
+    "repo": "lostvikx/mad-2-project",
+    "category": "web",
+    "icon": "globe",
+    "featured": false,
+    "blurb": "An Influencer Engagement & Sponsorship Coordination Platform (V2) — Vue frontend, Flask backend, Redis/Celery/MailHog — built for IIT Madras' MAD-II course.",
+    "what": "A platform for coordinating influencer sponsorships, built for the MAD-II course of the IIT Madras degree: brands and influencers connected through a web app with token-based role-aware APIs.",
+    "why": "Coursework that doubles as a full-stack exercise: separate frontend and backend, authentication with role checks (admin endpoints require the auth token and Admin role), and background-service plumbing.",
+    "how": [
+      "Vue.js frontend (npm run dev) talking to a Flask backend (server.py, seeded with dummy_data.py).",
+      "API auth via auth tokens: POST /login?include_auth_token, protected admin routes.",
+      "Local service stack documented in the README: Redis, Celery worker, and MailHog on their own ports."
+    ],
+    "stack": [
+      "Vue.js",
+      "Flask",
+      "Python",
+      "Redis",
+      "Celery",
+      "MailHog"
+    ],
+    "languages": [
+      "Vue",
+      "JavaScript",
+      "Python",
+      "HTML"
+    ],
+    "updated": "Dec 2024",
+    "year": 2024,
+    "demo": null,
+    "license": null,
+    "note": "Older coursework (Dec 2024); the README is mostly API and setup notes kept for reproducibility."
+  },
+  {
+    "slug": "reddisyte",
+    "title": "Reddisyte",
+    "repo": "lostvikx/reddisyte",
+    "category": "tooling",
+    "icon": "terminal",
+    "featured": false,
+    "blurb": "An automation prototype (Reddit + 'parasite'): extract Reddit posts with Playwright, narrate them with Google TTS, and package them as short-form videos.",
+    "what": "Reddisyte pulls content off Reddit and turns it into ready-to-upload short videos: screenshots of posts via Playwright, narration via Google Text-to-Speech, assembled with ffmpeg.",
+    "why": "An early experiment in content automation — how much of the 'find post → screenshot → voiceover → video' pipeline can be scripted end-to-end.",
+    "how": [
+      "Playwright extracts screenshots of Reddit posts as the visual track.",
+      "Google TTS narrates cleaned post text (comments stripped before synthesis); background video is credited in the description.",
+      "CLI entry point under app/main.py; the repo's TODO list shows most of the pipeline completed, with only a root setup file outstanding."
+    ],
+    "stack": [
+      "Python",
+      "Playwright",
+      "Google Text-to-Speech",
+      "ffmpeg",
+      "YouTube Data API"
+    ],
+    "languages": [
+      "Python"
+    ],
+    "updated": "Aug 2022",
+    "year": 2022,
+    "demo": null,
+    "license": "MIT",
+    "note": "A 2022 prototype with a cheeky README; presented here at face value as an automation experiment, not a product."
+  },
+  {
+    "slug": "guess-the-word",
+    "title": "Guess the Word",
+    "repo": "lostvikx/guess-the-word",
+    "category": "games",
+    "icon": "gamepad",
+    "featured": false,
+    "blurb": "A Wordle-style word game with custom features — guess valid n-letter words in n tries, with colour-coded tiles showing how close you are.",
+    "what": "A word-guessing game in the Wordle mould: you have as many tries as the word has letters, each guess must be a valid word, and tile colours show correct letters, misplaced letters, and misses.",
+    "why": "An early, joyful build — meant for enjoyment, with a few custom features on top of the familiar loop. (The repo's emoji are the author's own.)",
+    "how": [
+      "Web game deployed on GitHub Pages, with a Python/React-flavoured stack per the repo's topics and files.",
+      "Word validation plus per-tile feedback (in-word-and-in-place, in-word-wrong-place, absent) replicates the core Wordle reading skill."
+    ],
+    "stack": [
+      "JavaScript",
+      "React",
+      "Python"
+    ],
+    "languages": [
+      "JavaScript",
+      "CSS",
+      "HTML",
+      "Python"
+    ],
+    "updated": "Apr 2022",
+    "year": 2022,
+    "demo": {
+      "url": "https://lostvikx.github.io/guess-the-word/",
+      "status": "live"
+    },
+    "license": "MIT",
+    "note": "One of the author's earliest public projects (2022) — kept here as part of the record, and it still runs."
+  }
+]

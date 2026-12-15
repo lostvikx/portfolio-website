@@ -1,0 +1,142 @@
+---
+layout: base.njk
+title: Home
+description: "Portfolio of Vikram S. Negi (lostvikx): AI/ML systems, web apps, games, and Linux tooling — presented as a little 1990s desktop OS."
+---
+
+<div class="wrap">
+
+  <section class="hero" aria-label="Desktop">
+    <nav class="icon-rail" aria-label="Desktop icons">
+      <a class="icon-link" href="#about">
+        <img src="{{ '/assets/icons/user.svg' | url }}" alt="" width="52" height="52">
+        <span class="icon-label">About me</span>
+      </a>
+      <a class="icon-link" href="{{ '/projects/' | url }}">
+        <img src="{{ '/assets/icons/folder.svg' | url }}" alt="" width="52" height="52">
+        <span class="icon-label">Projects</span>
+      </a>
+      <a class="icon-link" href="{{ site.resume }}" target="_blank" rel="noopener">
+        <img src="{{ '/assets/icons/doc.svg' | url }}" alt="" width="52" height="52">
+        <span class="icon-label">Résumé</span>
+      </a>
+      <a class="icon-link" href="{{ site.blog }}" target="_blank" rel="noopener">
+        <img src="{{ '/assets/icons/book.svg' | url }}" alt="" width="52" height="52">
+        <span class="icon-label">Blog</span>
+      </a>
+      <a class="icon-link" href="mailto:{{ site.email }}">
+        <img src="{{ '/assets/icons/envelope.svg' | url }}" alt="" width="52" height="52">
+        <span class="icon-label">Email</span>
+      </a>
+      <a class="icon-link" href="{{ site.github }}" target="_blank" rel="noopener">
+        <img src="{{ '/assets/icons/terminal.svg' | url }}" alt="" width="52" height="52">
+        <span class="icon-label">GitHub</span>
+      </a>
+    </nav>
+
+    <div class="window" data-draggable>
+      {% set barTitle = "welcome.txt — vikOS" %}
+      {% set barIcon = "star" %}
+      {% include "window-bar.njk" %}
+      <div class="window-body">
+        <h1>Vikram S. Negi</h1>
+        <p class="lede">{{ site.tagline }} Data-science student in {{ site.location }} building with Linux, Python, and the web — AI systems, small games, and tools I actually use. This desktop is the portfolio: open a window, try a live demo, or read how things were built.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="{{ '/projects/' | url }}">See all 17 projects</a>
+          <a class="btn" href="{{ site.resume }}" target="_blank" rel="noopener">Résumé (PDF)</a>
+          <a class="btn" href="mailto:{{ site.email }}">Email me</a>
+        </div>
+
+        <h2 style="margin-top: 34px;">Featured right now</h2>
+        <ul class="featured-list">
+          {% for project in projects %}
+            {% if project.featured %}
+            <li>
+              <img src="{{ ('/assets/icons/' + project.icon + '.svg') | url }}" alt="" width="34" height="34">
+              <span class="f-name"><a href="{{ ('/projects/' + project.slug + '/') | url }}">{{ project.title | safe }}</a></span>
+              {% if project.year >= 2026 %}<span class="badge">{{ project.year }}</span>{% endif %}
+              <span class="f-links">
+                {% if project.demo and project.demo.status == 'live' %}
+                  <a class="btn btn-small" href="{{ project.demo.url }}" target="_blank" rel="noopener" aria-label="Live demo of {{ project.title }} (opens in new tab)">Live demo</a>
+                {% endif %}
+                <a class="btn btn-small" href="https://github.com/{{ project.repo }}" target="_blank" rel="noopener" aria-label="Code for {{ project.title }} on GitHub (opens in new tab)">Code</a>
+              </span>
+              <span class="f-blurb">{{ project.blurb }}</span>
+            </li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="window" data-project-explorer aria-labelledby="projects-heading">
+    {% set barTitle = "projects — all 17" %}
+    {% set barIcon = "folder" %}
+    {% include "window-bar.njk" %}
+    <div class="window-body">
+      <h2 id="projects-heading">Projects</h2>
+      <p>Seventeen things built, shipped, or learned from — newest first up top, oldest at the bottom. Every one has a case-study window with the honest details.</p>
+      <div class="filters" role="group" aria-label="Filter projects by category">
+        <button type="button" class="btn btn-small filter-btn" data-filter="all" aria-pressed="true">All</button>
+        {% for c in categories %}
+          <button type="button" class="btn btn-small filter-btn" data-filter="{{ c.key }}" aria-pressed="false">{{ c.label }}</button>
+        {% endfor %}
+      </div>
+      <div class="grid">
+        {% for project in projects %}
+          {% include "project-card.njk" %}
+        {% endfor %}
+      </div>
+      <p class="empty-note" data-empty-note hidden>Nothing in this folder matches that filter. Try another category.</p>
+    </div>
+  </section>
+
+  <section class="window" id="about" aria-labelledby="about-heading">
+    {% set barTitle = "about_this_macintosh.txt" %}
+    {% set barIcon = "user" %}
+    {% include "window-bar.njk" %}
+    <div class="window-body">
+      <div class="about-grid">
+        <div>
+          <h2 id="about-heading">About me</h2>
+          <p>I'm just a guy with an interest in programming and data analytics, trying to learn new things every day. In my free time: hacking my Linux systems, playing retro video games, watching anime and reading novels.</p>
+          <p>Currently completing a degree in data science (IIT Madras), where the coursework projects — <a href="{{ '/projects/se-project/' | url }}">MedEase</a> and the <a href="{{ '/projects/mad-2-project/' | url }}">MAD-II platform</a> — are part of this portfolio alongside the tools and games I build on my own time.</p>
+          <p>I write up the journey on <a href="{{ site.blog }}" target="_blank" rel="noopener">my blog</a> — Linux guides, AI notes, and dev logs. The fastest way to evaluate the work is still the projects: six of them have demos you can open right now.</p>
+          <div class="btn-row">
+            <a class="btn" href="{{ site.resume }}" target="_blank" rel="noopener">Résumé (PDF)</a>
+            <a class="btn" href="{{ site.blog }}" target="_blank" rel="noopener">Read the blog</a>
+          </div>
+        </div>
+        <aside class="specs" aria-label="Quick facts">
+          <h3>System specifications</h3>
+          <dl>
+            <dt>Name</dt><dd>{{ site.name }}</dd>
+            <dt>Location</dt><dd>{{ site.location }}</dd>
+            <dt>Studying</dt><dd>Data Science — IIT Madras</dd>
+            <dt>Daily drivers</dt><dd>Linux, Python, TypeScript, Eleventy</dd>
+            <dt>Interests</dt><dd>AI/ML, Linux systems, retro games, anime</dd>
+            <dt>Elsewhere</dt><dd><a href="{{ site.github }}" target="_blank" rel="noopener">GitHub</a> · <a href="{{ site.x }}" target="_blank" rel="noopener">X</a> · <a href="{{ site.blog }}" target="_blank" rel="noopener">Blog</a></dd>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="window contact-window" id="contact" aria-labelledby="contact-heading">
+    {% set barTitle = "send_wishes — contact" %}
+    {% set barIcon = "envelope" %}
+    {% include "window-bar.njk" %}
+    <div class="window-body">
+      <h2 id="contact-heading">Get in touch</h2>
+      <p>Hiring, collaborating, or just want to talk about a project? Email is best — {{ site.email }}. The résumé is one click away, and everything else lives on GitHub.</p>
+      <div class="contact-links">
+        <a class="btn btn-primary" href="mailto:{{ site.email }}">Email {{ site.email }}</a>
+        <a class="btn" href="{{ site.resume }}" target="_blank" rel="noopener">Résumé (PDF)</a>
+        <a class="btn" href="{{ site.github }}" target="_blank" rel="noopener">GitHub — @lostvikx</a>
+        <a class="btn" href="{{ site.x }}" target="_blank" rel="noopener">X — @lostvikx</a>
+      </div>
+    </div>
+  </section>
+
+</div>

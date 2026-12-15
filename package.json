@@ -1,0 +1,21 @@
+{
+  "name": "portfolio-website",
+  "version": "1.0.0",
+  "description": "Portfolio website for Vikram S. Negi (lostvikx) — a 1990s desktop-OS themed static site built with Eleventy.",
+  "type": "module",
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "eleventy",
+    "build:pages": "eleventy --pathprefix=/portfolio-website/"
+  },
+  "keywords": [
+    "portfolio",
+    "eleventy",
+    "static-site"
+  ],
+  "author": "Vikram S. Negi",
+  "license": "MIT",
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8"
+  }
+}

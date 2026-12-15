@@ -1,0 +1,80 @@
+---
+layout: base.njk
+pagination:
+  data: projects
+  size: 1
+  alias: project
+permalink: "/projects/{{ project.slug }}/"
+eleventyComputed:
+  title: "{{ project.title }}"
+  description: "{{ project.blurb }}"
+---
+
+<div class="wrap">
+  <a class="back-link" href="{{ '/projects/' | url }}">Back to all projects</a>
+
+  {% set catLabel = project.category %}
+  {% for c in categories %}{% if c.key == project.category %}{% set catLabel = c.label %}{% endif %}{% endfor %}
+
+  <article class="window">
+    {% set barTitle = project.slug + " — case study" %}
+    {% set barIcon = project.icon %}
+    {% include "window-bar.njk" %}
+    <div class="window-body">
+
+      <div class="case-head">
+        <img class="case-icon" src="{{ ('/assets/icons/' + project.icon + '.svg') | url }}" alt="" width="64" height="64">
+        <div>
+          <h1>{{ project.title | safe }}</h1>
+          <p class="case-sub">
+            <span class="badge badge-cat">{{ catLabel }}</span>
+            {% if project.year >= 2026 %}<span class="badge">{{ project.year }}</span>{% else %}<span class="badge badge-old">{{ project.year }}</span>{% endif %}
+            {% if project.demo and project.demo.status == 'live' %}<span class="badge badge-demo">Live demo available</span>
+            {% elseif project.demo and project.demo.status == 'unavailable' %}<span class="badge badge-demo">Demo unavailable — see note</span>{% endif %}
+          </p>
+        </div>
+      </div>
+
+      <dl class="meta-table">
+        <dt>Repository</dt><dd><a href="https://github.com/{{ project.repo }}" target="_blank" rel="noopener">{{ project.repo }}</a></dd>
+        <dt>Category</dt><dd>{{ catLabel }}</dd>
+        <dt>Built with</dt><dd>{{ project.stack.join(', ') }}</dd>
+        <dt>Languages</dt><dd>{{ project.languages.join(', ') }}</dd>
+        <dt>Last active</dt><dd>{{ project.updated }}</dd>
+        {% if project.license %}<dt>License</dt><dd>{{ project.license }}</dd>{% endif %}
+        {% if project.demo and project.demo.status == 'live' %}
+          <dt>Live demo</dt><dd><a href="{{ project.demo.url }}" target="_blank" rel="noopener">{{ project.demo.url }}</a></dd>
+        {% endif %}
+      </dl>
+
+      <div class="case-section">
+        <h2>What it is</h2>
+        <p>{{ project.what }}</p>
+
+        <h2>Why it exists</h2>
+        <p>{{ project.why }}</p>
+
+        <h2>How it was built</h2>
+        <ul>
+          {% for point in project.how %}<li>{{ point }}</li>{% endfor %}
+        </ul>
+      </div>
+
+      {% if project.note %}
+      <div class="note-box">
+        <img src="{{ '/assets/icons/star.svg' | url }}" alt="" width="28" height="28">
+        <p><strong>Good to know:</strong> {{ project.note }}</p>
+      </div>
+      {% endif %}
+
+      <div class="btn-row">
+        {% if project.demo and project.demo.status == 'live' %}
+          <a class="btn btn-primary" href="{{ project.demo.url }}" target="_blank" rel="noopener" aria-label="Open the live demo of {{ project.title }} (opens in new tab)">Open live demo</a>
+        {% endif %}
+        <a class="btn" href="https://github.com/{{ project.repo }}" target="_blank" rel="noopener" aria-label="View the code for {{ project.title }} on GitHub (opens in new tab)">View the code</a>
+        <a class="btn" href="{{ '/projects/' | url }}">All projects</a>
+      </div>
+
+    </div>
+  </article>
+</div>

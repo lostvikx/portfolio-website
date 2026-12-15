@@ -1,0 +1,17 @@
+https://github.com/lostvikx/scripts
+https://github.com/lostvikx/.dotfiles
+https://github.com/lostvikx/scam-call-analysis
+https://github.com/lostvikx/twideo
+https://github.com/lostvikx/breakout-game
+https://github.com/lostvikx/personal-blog
+https://github.com/lostvikx/se-project
+https://github.com/lostvikx/workshop-ml-production
+https://github.com/lostvikx/movie-grid
+https://github.com/lostvikx/naive-rag
+https://github.com/lostvikx/opencv-bootcamp
+https://github.com/lostvikx/img-classification-game
+https://github.com/lostvikx/anime-finder
+https://github.com/lostvikx/llm-autolysis
+https://github.com/lostvikx/mad-2-project
+https://github.com/lostvikx/guess-the-word
+https://github.com/lostvikx/reddisyte

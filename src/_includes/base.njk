@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title %}{{ title }} — {% endif %}{{ site.name }} · {{ site.osName }}</title>
+  <meta name="description" content="{{ description or site.tagline + ' Portfolio of projects by Vikram S. Negi: AI/ML, web apps, games, and Linux tooling.' }}">
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/icons/gamepad.svg' | url }}">
+  <link rel="stylesheet" href="{{ '/css/style.css' | url }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="desktop">
+
+    <header class="menubar">
+      <a class="brand" href="{{ '/' | url }}" aria-label="{{ site.osName }} home">
+        <img src="{{ '/assets/icons/star.svg' | url }}" alt="" width="24" height="24">
+        <span>{{ site.osName }}</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="{{ '/' | url }}">Home</a>
+        <a href="{{ '/projects/' | url }}">Projects</a>
+        <a href="{{ '/#about' | url }}">About</a>
+        <a href="{{ site.blog }}" target="_blank" rel="noopener">Blog</a>
+        <a href="{{ site.resume }}" target="_blank" rel="noopener">Résumé</a>
+        <a href="mailto:{{ site.email }}">Email</a>
+      </nav>
+      <span class="clock" id="clock" title="Local time">vikOS</span>
+    </header>
+
+    <main id="main" tabindex="-1">
+      {{ content | safe }}
+    </main>
+
+    <footer class="desktop-footer">
+      <span>© <span id="year">2026</span> {{ site.name }} · {{ site.location }}</span>
+      <span>Built with Eleventy · Hosted on GitHub Pages</span>
+      <nav aria-label="Elsewhere">
+        <a href="{{ site.github }}" target="_blank" rel="noopener">GitHub</a>
+        <a href="{{ site.x }}" target="_blank" rel="noopener">X</a>
+        <a href="{{ site.blog }}" target="_blank" rel="noopener">Blog</a>
+        <a href="{{ site.resume }}" target="_blank" rel="noopener">Résumé</a>
+        <a href="mailto:{{ site.email }}">Email</a>
+      </nav>
+    </footer>
+
+  </div>
+  <script src="{{ '/js/main.js' | url }}" defer></script>
+</body>
+</html>

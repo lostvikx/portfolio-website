@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.impeccable/review/
+.impeccable/shots/
+.ruff_cache/
+# Local design tooling (not needed to build/deploy the site)
+.agents/
+.impeccable/
+.codex/
+.DS_Store
