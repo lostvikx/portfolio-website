@@ -107,7 +107,7 @@ Projects are data-driven. To add one:
 - **World:** "The Little Desktop OS" — see `DESIGN.md` for tokens, components, and do's/don'ts. Palette sampled from the reference image: frame green `#233c2f`, menu cream `#dcd4be`, paper `#f4efe0`, ink `#191713`, signal red `#b33a2b`, gold `#e0aa3e`.
 - **Type:** VT323 (display/clock/headings, self-hosted) + Ubuntu Mono (body) — no CDN fonts at runtime.
 - **Accessibility:** content-complete without JavaScript; plain URLs for every window; AA contrast; visible dashed focus; `prefers-reduced-motion` honoured (no transforms/animations); mobile (≤920px / ≤600px) collapses the desktop metaphor into a stacked layout.
-- **Honest states at last verification (Dec 2026):** live demos — Twideo, Neon Breakout, Guess the Word, personal blog, Movie Grid, Workshop ML in Production. Unavailable demo — Anime Finder (Streamlit deployment redirects to an authorisation page; presented code-first). Render free-tier demos may take a while to wake on first load.
+- **Honest states at last verification (Dec 2026):** live demos — Twideo, Neon Breakout, Guess the Word, personal blog, Movie Grid, Workshop ML in Production, Anime Finder (Streamlit; verified reachable after its auth redirect handshake). Streamlit and Render free-tier demos may take a while to wake on first load.
 
 ## Verification performed at build time
 

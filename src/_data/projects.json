@@ -488,12 +488,10 @@
     "updated": "Jan 2026",
     "year": 2026,
     "demo": {
-      "url": "https://anime-finder.streamlit.app",
-      "status": "unavailable",
-      "note": "The Streamlit deployment currently redirects to an authorisation page, so the live app is not publicly reachable, so the code is the evidence."
+      "url": "https://anime-finder.streamlit.app/",
+      "status": "live"
     },
-    "license": "MIT",
-    "note": "Demo link preserved but flagged unavailable (verified Dec 2026: redirects to a Streamlit auth page)."
+    "license": "MIT"
   },
   {
     "slug": "llm-autolysis",
