@@ -247,8 +247,6 @@ Zero border radius everywhere — windows, cards, buttons, badges, and inputs ar
 
 **Badges.** 2px-bordered chips: category (green/paper), year (gold/ink; older years drop to cream), live-demo (paper). **Project Cards.** Paper surface, category icon, badge row, pixel title linking to the case study, blurb, mono meta line (languages · updated), and Read case study / Live demo / Code actions. Unavailable demos render as red text state, never a dead button.
 
-**Case Hero.** Framed README screenshot at the top of a case study: 2px ink border, card hard shadow, paper background, natural aspect ratio (explicit width/height, lazy-loaded). Small sources (under 400px wide) display at intrinsic width, centered, never upscaled. Projects without a README image get the fallback tile instead: menu-cream field with the enlarged category pixel icon, decorative (`aria-hidden`). One hero per project maximum; grids and cards never carry photos.
-
 **Inputs & Search.** Paper field, 2px border, mono text; filtering is progressive enhancement — all cards are visible without JavaScript.
 
 **Desktop Icon.** 52px pixel icon over a `label-chip` grey label with white text; hover paints the label signal-red. Labels are real links with text, never icon-only targets.

@@ -35,16 +35,6 @@ eleventyComputed:
         </div>
       </div>
 
-      {% if project.image %}
-      <figure class="case-hero{% if project.image.width < 400 %} case-hero-small{% endif %}">
-        <img src="{{ project.image.src | url }}" alt="{{ project.image.alt }}" width="{{ project.image.width }}" height="{{ project.image.height }}" loading="lazy" decoding="async">
-      </figure>
-      {% else %}
-      <div class="case-hero case-hero-fallback" aria-hidden="true">
-        <img src="{{ ('/assets/icons/' + project.icon + '.svg') | url }}" alt="" width="72" height="72">
-      </div>
-      {% endif %}
-
       <dl class="meta-table">
         <dt>Repository</dt><dd><a href="https://github.com/{{ project.repo }}" target="_blank" rel="noopener">{{ project.repo }}</a></dd>
         <dt>Category</dt><dd>{{ catLabel }}</dd>

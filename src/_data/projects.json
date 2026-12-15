@@ -5,12 +5,6 @@
     "repo": "lostvikx/scam-call-analysis",
     "category": "ai",
     "icon": "chip",
-    "image": {
-      "src": "/assets/projects/scam-call-analysis.webp",
-      "alt": "Streamlit app showing a High scam-risk result with verified evidence and speaker-labelled transcript",
-      "width": 1200,
-      "height": 835
-    },
     "featured": true,
     "blurb": "A Streamlit prototype that transcribes a two-person phone call, labels the speakers, and flags scam risk with timestamped evidence.",
     "what": "Upload a recording of a two-person English phone call and get back a speaker-labelled transcript, a Low / Medium / High scam-risk warning, and the timestamped quotes behind that verdict.",
@@ -44,12 +38,6 @@
     "repo": "lostvikx/twideo",
     "category": "web",
     "icon": "globe",
-    "image": {
-      "src": "/assets/projects/twideo.webp",
-      "alt": "Twideo homepage with an X post link entered",
-      "width": 1200,
-      "height": 735
-    },
     "featured": true,
     "blurb": "A static X/Twitter video downloader: paste a post link and get direct MP4 links at every resolution X exposes.",
     "what": "Paste an X/Twitter post link (or a bare post ID, or text containing a link) and Twideo lists every MP4 resolution available for the videos in that post, highest first, each opening the original file on video.twimg.com.",
@@ -86,12 +74,6 @@
     "repo": "lostvikx/breakout-game",
     "category": "games",
     "icon": "gamepad",
-    "image": {
-      "src": "/assets/projects/breakout-game.jpg",
-      "alt": "Gameplay: the neon ball smashing through the rainbow brick wall",
-      "width": 640,
-      "height": 360
-    },
     "featured": true,
     "blurb": "A neon-glow Breakout game in Phaser 3 + TypeScript: everything (graphics, audio, levels) generated in code, zero external assets.",
     "what": "A complete arcade Breakout: paddle, ball, and bricks across 4 handcrafted levels, with power-up capsules, screen shake, particles, and a generative soundtrack.",
@@ -128,12 +110,6 @@
     "repo": "lostvikx/movie-grid",
     "category": "web",
     "icon": "film",
-    "image": {
-      "src": "/assets/projects/movie-grid.webp",
-      "alt": "Movie 3×3 Grid app screenshot",
-      "width": 1200,
-      "height": 675
-    },
     "featured": true,
     "blurb": "Search TMDB, drag posters into a 3×3 grid, customise it, and download the whole grid as a PNG.",
     "what": "A small two-part app for making 3×3 movie grids: search TMDB for films, fill the grid with posters, rearrange them by dragging, tweak background and spacing, then export the finished grid as a PNG image.",
@@ -174,12 +150,6 @@
     "repo": "lostvikx/se-project",
     "category": "web",
     "icon": "globe",
-    "image": {
-      "src": "/assets/projects/se-project.webp",
-      "alt": "MedEase landing page",
-      "width": 1200,
-      "height": 750
-    },
     "featured": true,
     "blurb": "MedEase: a pharmacy-and-consultations platform built for IIT Madras' Software Engineering course: React frontend, FastAPI backend, and three user roles.",
     "what": "MedEase brings pharmacy management, doctor consultations, AI prescription reading, and medicine tracking into one platform, with role-based access for customers, employees, and admins.",
@@ -247,12 +217,6 @@
     "repo": "lostvikx/.dotfiles",
     "category": "tooling",
     "icon": "terminal",
-    "image": {
-      "src": "/assets/projects/dotfiles.webp",
-      "alt": "Desktop environment screenshot from the author's Linux setup",
-      "width": 1200,
-      "height": 675
-    },
     "featured": false,
     "blurb": "Configuration files for a complete Linux system (desktop, lockscreen, terminal), managed with GNU Stow.",
     "what": "The full set of configuration files behind the author's Linux setup: window/desktop environment, shell, editor, and terminal theming, installed by symlinking with GNU Stow.",
@@ -290,12 +254,6 @@
     "repo": "lostvikx/workshop-ml-production",
     "category": "ai",
     "icon": "chip",
-    "image": {
-      "src": "/assets/projects/workshop-ml-production.webp",
-      "alt": "IMDB sentiment prediction app",
-      "width": 1086,
-      "height": 772
-    },
     "featured": false,
     "blurb": "Sentiment classification over the 50k IMDB reviews dataset, built as a production-style pipeline: scikit-learn Pipeline → joblib artifact → FastAPI endpoint + CLI.",
     "what": "A workshop-style project that takes movie-review sentiment classification from notebook experiment to served model: a scikit-learn Pipeline trained from a script, serialised with joblib, served over FastAPI, and callable from the command line.",
@@ -371,12 +329,6 @@
     "repo": "lostvikx/naive-rag",
     "category": "ai",
     "icon": "chip",
-    "image": {
-      "src": "/assets/projects/naive-rag.png",
-      "alt": "Simple RAG workflow diagram from the README",
-      "width": 761,
-      "height": 360
-    },
     "featured": false,
     "blurb": "A straightforward Retrieval-Augmented Generation CLI for chatting with technical papers: LangChain + Ollama embeddings + ChromaDB + Gemini.",
     "what": "Point it at a PDF research paper and ask questions in a chat-like interface. Documents are chunked, embedded, and retrieved so the LLM answers from the paper itself, not just its training data.",
@@ -593,12 +545,6 @@
     "repo": "lostvikx/guess-the-word",
     "category": "games",
     "icon": "gamepad",
-    "image": {
-      "src": "/assets/projects/guess-the-word.webp",
-      "alt": "Guess the Word example tiles showing a correct match",
-      "width": 210,
-      "height": 47
-    },
     "featured": false,
     "blurb": "A Wordle-style word game with custom features: guess valid n-letter words in n tries, with colour-coded tiles showing how close you are.",
     "what": "A word-guessing game in the Wordle mould: you have as many tries as the word has letters, each guess must be a valid word, and tile colours show correct letters, misplaced letters, and misses.",

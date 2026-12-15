@@ -63,7 +63,6 @@ src/
   assets/
     fonts/            ← self-hosted VT323 + Ubuntu Mono (woff2, fetched via impeccable font-fetch)
     icons/            ← original 16×16 pixel icons as crisp-edged SVG (star, folder, gamepad, chip, globe, terminal, book, film, camera, chart, user, doc, envelope)
-    projects/         ← per-project hero images for case studies (optimized copies of README screenshots)
 docs/
   links.txt           ← canonical list of the 17 repo URLs
   90s_christmas_ui.png← theme reference image (metaphor only — no assets copied from it)
@@ -93,12 +92,9 @@ Projects are data-driven. To add one:
    | `demo` | `{ "url": "...", "status": "live" }`, or `{ "url": "...", "status": "unavailable", "note": "..." }`, or `null` |
    | `license` | SPDX id or `null` |
    | `note` | Optional honest caveat shown in the "Good to know" box |
-   | `image` | Optional hero for the case study: `{ "src": "/assets/projects/<slug>.webp", "alt": "...", "width": 1200, "height": 675 }`. Omit when the repo README has no suitable image; the template then shows a pixel-icon fallback tile. |
 
-2. **Hero image (optional):** if the repo README contains a representative screenshot, download it to `src/assets/projects/<slug>.<ext>`, resize to max 1200px wide and save as WebP (quality ~82; keep diagrams as PNG if text stays sharpest). Never hotlink. Use the README's own alt text (trimmed) as `alt`, and record the final pixel dimensions in `width`/`height`. Animated GIFs: use a representative still frame unless the optimized animation stays small.
-
-3. **Verify before writing copy:** read the repo's README and check the demo URL actually responds. Only set `demo.status` to `"live"` for a URL verified HTTP 200 at build time. Unverified/unreachable demos use `"unavailable"` (card shows a red "Demo unavailable" state; the case-study note explains).
-4. Run `npm run build` and confirm `/projects/<slug>/` appears. Project and live-demo counts in copy are computed by `src/_data/stats.js` from `projects.json`, so they update automatically; do not hardcode them.
+2. **Verify before writing copy:** read the repo's README and check the demo URL actually responds. Only set `demo.status` to `"live"` for a URL verified HTTP 200 at build time. Unverified/unreachable demos use `"unavailable"` (card shows a red "Demo unavailable" state; the case-study note explains).
+3. Run `npm run build` and confirm `/projects/<slug>/` appears. Project and live-demo counts in copy are computed by `src/_data/stats.js` from `projects.json`, so they update automatically; do not hardcode them.
 
 **Content rule (from the spec):** case-study claims must trace to the repo README/API metadata. No invented metrics, users, or outcomes.
 
@@ -116,7 +112,7 @@ Projects are data-driven. To add one:
 - Internal link crawl over `dist/`: zero broken internal links; every case study has its code link.
 - Demo URLs re-checked with `curl` (statuses above).
 - Desktop (1440×900) and mobile (390×844) screenshots inspected (`impeccable shot`); `impeccable detect` returned no findings.
-- Post-launch update (same day): all em dashes removed from rendered site copy (verified zero in `src/` and built HTML); project/demo counts computed via `src/_data/stats.js` (no hardcoded totals in templates); hero images added to 9 case studies from repo READMEs (downloaded, resized to ≤1200px, WebP; the breakout GIF's optimized animation ballooned past 600 KB so a representative still frame is used). The other 8 case studies show a pixel-icon fallback tile. Full hero set: ~334 KB.
+- Post-launch update (same day): all em dashes removed from rendered site copy (verified zero in `src/` and built HTML); project/demo counts computed via `src/_data/stats.js` (no hardcoded totals in templates); README hero images were briefly added to case studies, then removed at the owner's request after local review: mixed source quality (an upscaled GIF still, a tiny tile strip, a dominant desktop photo) clashed with the OS chrome. Case pages are restored to the icon-headed design with no per-project imagery.
 
 ## License
 

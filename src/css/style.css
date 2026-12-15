@@ -420,24 +420,6 @@ html.js-enabled .filters { display: flex; }
 .case-head h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); }
 .case-sub { font-size: 1.05rem; margin-top: 6px; }
 
-.case-hero {
-  margin: 22px 0 0;
-  border: var(--border);
-  box-shadow: 4px 4px 0 var(--shadow);
-  background: var(--paper);
-  line-height: 0;
-}
-.case-hero img { display: block; width: 100%; height: auto; }
-.case-hero-small img { width: auto; max-width: 100%; margin-inline: auto; }
-.case-hero-fallback {
-  display: flex;
-  justify-content: center;
-  padding: 30px 0;
-  background: var(--menu);
-  line-height: normal;
-}
-.case-hero-fallback img { width: 72px; height: 72px; }
-
 .meta-table {
   display: grid;
   grid-template-columns: 150px minmax(0, 1fr);
