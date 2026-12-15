@@ -188,3 +188,11 @@ The theme is the metaphor and the visual language — a year-round portfolio, no
 - Whether windows are draggable on desktop (optional garnish), provided Section 6 holds.
 - Final OS name if the owner renames `vikOS`.
 - Per-project case-study copy, written from each repo at build time per Section 8.
+
+## 13. Post-launch amendments (2026-12-15, owner-requested)
+
+After the initial deploy, three changes were requested and implemented:
+
+1. **No em dashes in rendered site copy.** All em dashes in `src/` (templates and `projects.json`) were rewritten per-string (parentheses, colons, commas, or full stops as grammar required; `<title>` and window-bar separators use `·`/`:`). Verified zero occurrences in source and built HTML.
+2. **No hardcoded project counts.** `src/_data/stats.js` computes the total project count and live-demo count from `projects.json`; templates render those computed values everywhere a count appears, so adding projects needs no copy edits.
+3. **README hero images on case studies.** For repos whose README contains an image, the single best screenshot is downloaded into `src/assets/projects/`, resized to at most 1200px wide, and encoded as WebP (diagrams may stay PNG; an animated GIF whose optimized form exceeded 600 KB is represented by a representative still frame). Alt text comes from the README. Case studies for repos without a README image show a pixel-icon fallback tile in the same hero slot. Cards and index pages are unchanged (no thumbnails), superseding the "no screenshots unless already available" non-goal in Section 3 for case-study heroes only.

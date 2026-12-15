@@ -17,7 +17,7 @@ eleventyComputed:
   {% for c in categories %}{% if c.key == project.category %}{% set catLabel = c.label %}{% endif %}{% endfor %}
 
   <article class="window">
-    {% set barTitle = project.slug + " — case study" %}
+    {% set barTitle = project.slug + ": case study" %}
     {% set barIcon = project.icon %}
     {% include "window-bar.njk" %}
     <div class="window-body">
@@ -30,10 +30,20 @@ eleventyComputed:
             <span class="badge badge-cat">{{ catLabel }}</span>
             {% if project.year >= 2026 %}<span class="badge">{{ project.year }}</span>{% else %}<span class="badge badge-old">{{ project.year }}</span>{% endif %}
             {% if project.demo and project.demo.status == 'live' %}<span class="badge badge-demo">Live demo available</span>
-            {% elseif project.demo and project.demo.status == 'unavailable' %}<span class="badge badge-demo">Demo unavailable — see note</span>{% endif %}
+            {% elseif project.demo and project.demo.status == 'unavailable' %}<span class="badge badge-demo">Demo unavailable: see note</span>{% endif %}
           </p>
         </div>
       </div>
+
+      {% if project.image %}
+      <figure class="case-hero{% if project.image.width < 400 %} case-hero-small{% endif %}">
+        <img src="{{ project.image.src | url }}" alt="{{ project.image.alt }}" width="{{ project.image.width }}" height="{{ project.image.height }}" loading="lazy" decoding="async">
+      </figure>
+      {% else %}
+      <div class="case-hero case-hero-fallback" aria-hidden="true">
+        <img src="{{ ('/assets/icons/' + project.icon + '.svg') | url }}" alt="" width="72" height="72">
+      </div>
+      {% endif %}
 
       <dl class="meta-table">
         <dt>Repository</dt><dd><a href="https://github.com/{{ project.repo }}" target="_blank" rel="noopener">{{ project.repo }}</a></dd>

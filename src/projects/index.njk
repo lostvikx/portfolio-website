@@ -1,19 +1,19 @@
 ---
 layout: base.njk
 title: Projects
-description: "All 17 projects by Vikram S. Negi (lostvikx) — AI/ML, web, games, tooling, and writing, with a case study for each."
+description: "Projects by Vikram S. Negi (lostvikx): AI/ML, web, games, tooling, and writing, with a case study for each."
 ---
 
 <div class="wrap" data-project-explorer>
   <a class="back-link" href="{{ '/' | url }}">Back to the desktop</a>
 
   <section class="window" aria-labelledby="projects-heading">
-    {% set barTitle = "projects — vikOS Explorer" %}
+    {% set barTitle = "projects: vikOS Explorer" %}
     {% set barIcon = "folder" %}
     {% include "window-bar.njk" %}
     <div class="window-body">
       <h1 id="projects-heading" style="font-size: clamp(2.4rem, 5vw, 3.4rem); margin-bottom: 0.4em;">Projects</h1>
-      <p class="lede">Seventeen projects: AI/ML systems, web apps, games, and the Linux tooling they run on. Newest work sits at the top; the 2022 experiments at the bottom. Open a case study for the details — what it is, why it exists, and how it was built.</p>
+      <p class="lede">{{ stats.total }} projects: AI/ML systems, web apps, games, and the Linux tooling they run on. Newest work sits at the top; the 2022 experiments at the bottom. Open a case study for the details: what it is, why it exists, and how it was built.</p>
 
       <div class="filters" role="group" aria-label="Filter projects by category">
         <button type="button" class="btn btn-small filter-btn" data-filter="all" aria-pressed="true">All</button>

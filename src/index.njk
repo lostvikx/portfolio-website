@@ -1,7 +1,7 @@
 ---
 layout: base.njk
 title: Home
-description: "Portfolio of Vikram S. Negi (lostvikx): AI/ML systems, web apps, games, and Linux tooling — presented as a little 1990s desktop OS."
+description: "Portfolio of Vikram S. Negi (lostvikx): AI/ML systems, web apps, games, and Linux tooling, presented as a little 1990s desktop OS."
 ---
 
 <div class="wrap">
@@ -35,14 +35,14 @@ description: "Portfolio of Vikram S. Negi (lostvikx): AI/ML systems, web apps, g
     </nav>
 
     <div class="window" data-draggable>
-      {% set barTitle = "welcome.txt — vikOS" %}
+      {% set barTitle = "welcome.txt: vikOS" %}
       {% set barIcon = "star" %}
       {% include "window-bar.njk" %}
       <div class="window-body">
         <h1>Vikram S. Negi</h1>
-        <p class="lede">{{ site.tagline }} Data-science student in {{ site.location }} building with Linux, Python, and the web — AI systems, small games, and tools I actually use. This desktop is the portfolio: open a window, try a live demo, or read how things were built.</p>
+        <p class="lede">{{ site.tagline }} Data-science student in {{ site.location }} building with Linux, Python, and the web: AI systems, small games, and tools I actually use. This desktop is the portfolio: open a window, try a live demo, or read how things were built.</p>
         <div class="btn-row">
-          <a class="btn btn-primary" href="{{ '/projects/' | url }}">See all 17 projects</a>
+          <a class="btn btn-primary" href="{{ '/projects/' | url }}">See all {{ stats.total }} projects</a>
           <a class="btn" href="{{ site.resume }}" target="_blank" rel="noopener">Résumé (PDF)</a>
           <a class="btn" href="mailto:{{ site.email }}">Email me</a>
         </div>
@@ -71,12 +71,12 @@ description: "Portfolio of Vikram S. Negi (lostvikx): AI/ML systems, web apps, g
   </section>
 
   <section class="window" data-project-explorer aria-labelledby="projects-heading">
-    {% set barTitle = "projects — all 17" %}
+    {% set barTitle = "projects: all " + stats.total %}
     {% set barIcon = "folder" %}
     {% include "window-bar.njk" %}
     <div class="window-body">
       <h2 id="projects-heading">Projects</h2>
-      <p>Seventeen things built, shipped, or learned from — newest first up top, oldest at the bottom. Every one has a case-study window with the honest details.</p>
+      <p>{{ stats.total }} things built, shipped, or learned from: newest first up top, oldest at the bottom. Every one has a case-study window with the honest details.</p>
       <div class="filters" role="group" aria-label="Filter projects by category">
         <button type="button" class="btn btn-small filter-btn" data-filter="all" aria-pressed="true">All</button>
         {% for c in categories %}
@@ -101,8 +101,8 @@ description: "Portfolio of Vikram S. Negi (lostvikx): AI/ML systems, web apps, g
         <div>
           <h2 id="about-heading">About me</h2>
           <p>I'm just a guy with an interest in programming and data analytics, trying to learn new things every day. In my free time: hacking my Linux systems, playing retro video games, watching anime and reading novels.</p>
-          <p>Currently completing a degree in data science (IIT Madras), where the coursework projects — <a href="{{ '/projects/se-project/' | url }}">MedEase</a> and the <a href="{{ '/projects/mad-2-project/' | url }}">MAD-II platform</a> — are part of this portfolio alongside the tools and games I build on my own time.</p>
-          <p>I write up the journey on <a href="{{ site.blog }}" target="_blank" rel="noopener">my blog</a> — Linux guides, AI notes, and dev logs. The fastest way to evaluate the work is still the projects: six of them have demos you can open right now.</p>
+          <p>Currently completing a degree in data science (IIT Madras), where the coursework projects (<a href="{{ '/projects/se-project/' | url }}">MedEase</a> and the <a href="{{ '/projects/mad-2-project/' | url }}">MAD-II platform</a>) are part of this portfolio alongside the tools and games I build on my own time.</p>
+          <p>I write up the journey on <a href="{{ site.blog }}" target="_blank" rel="noopener">my blog</a>: Linux guides, AI notes, and dev logs. The fastest way to evaluate the work is still the projects: {{ stats.liveDemos }} of them have demos you can open right now.</p>
           <div class="btn-row">
             <a class="btn" href="{{ site.resume }}" target="_blank" rel="noopener">Résumé (PDF)</a>
             <a class="btn" href="{{ site.blog }}" target="_blank" rel="noopener">Read the blog</a>
@@ -113,7 +113,7 @@ description: "Portfolio of Vikram S. Negi (lostvikx): AI/ML systems, web apps, g
           <dl>
             <dt>Name</dt><dd>{{ site.name }}</dd>
             <dt>Location</dt><dd>{{ site.location }}</dd>
-            <dt>Studying</dt><dd>Data Science — IIT Madras</dd>
+            <dt>Studying</dt><dd>Data Science: IIT Madras</dd>
             <dt>Daily drivers</dt><dd>Linux, Python, TypeScript, Eleventy</dd>
             <dt>Interests</dt><dd>AI/ML, Linux systems, retro games, anime</dd>
             <dt>Elsewhere</dt><dd><a href="{{ site.github }}" target="_blank" rel="noopener">GitHub</a> · <a href="{{ site.x }}" target="_blank" rel="noopener">X</a> · <a href="{{ site.blog }}" target="_blank" rel="noopener">Blog</a></dd>
@@ -124,17 +124,17 @@ description: "Portfolio of Vikram S. Negi (lostvikx): AI/ML systems, web apps, g
   </section>
 
   <section class="window contact-window" id="contact" aria-labelledby="contact-heading">
-    {% set barTitle = "send_wishes — contact" %}
+    {% set barTitle = "send_wishes: contact" %}
     {% set barIcon = "envelope" %}
     {% include "window-bar.njk" %}
     <div class="window-body">
       <h2 id="contact-heading">Get in touch</h2>
-      <p>Hiring, collaborating, or just want to talk about a project? Email is best — {{ site.email }}. The résumé is one click away, and everything else lives on GitHub.</p>
+      <p>Hiring, collaborating, or just want to talk about a project? Email is best: {{ site.email }}. The résumé is one click away, and everything else lives on GitHub.</p>
       <div class="contact-links">
         <a class="btn btn-primary" href="mailto:{{ site.email }}">Email {{ site.email }}</a>
         <a class="btn" href="{{ site.resume }}" target="_blank" rel="noopener">Résumé (PDF)</a>
-        <a class="btn" href="{{ site.github }}" target="_blank" rel="noopener">GitHub — @lostvikx</a>
-        <a class="btn" href="{{ site.x }}" target="_blank" rel="noopener">X — @lostvikx</a>
+        <a class="btn" href="{{ site.github }}" target="_blank" rel="noopener">GitHub: @lostvikx</a>
+        <a class="btn" href="{{ site.x }}" target="_blank" rel="noopener">X: @lostvikx</a>
       </div>
     </div>
   </section>
